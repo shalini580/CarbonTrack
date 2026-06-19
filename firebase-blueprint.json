@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User preferences and settings in CarbonTrack.",
+      "type": "object",
+      "properties": {
+        "weeklySummary": {
+          "type": "boolean",
+          "description": "Whether the user opted in for weekly summary reports."
+        },
+        "actionReminders": {
+          "type": "boolean",
+          "description": "Whether the user wants active notification reminders."
+        },
+        "communityAlerts": {
+          "type": "boolean",
+          "description": "Whether the user wants community environment alerts."
+        },
+        "region": {
+          "type": "string",
+          "description": "User geographic region."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name."
+        },
+        "title": {
+          "type": "string",
+          "description": "Custom member tagline or title."
+        }
+      },
+      "required": [
+        "weeklySummary",
+        "actionReminders",
+        "communityAlerts",
+        "region",
+        "displayName"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "A single logged activity of Transport, Home energy, or Diet.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who owns the activity log."
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Unix millisecond timestamp when the log took place."
+        },
+        "transportMode": {
+          "type": "string",
+          "description": "Vehicle or mode used for transit."
+        },
+        "transportDistance": {
+          "type": "number",
+          "description": "Distance traveled in kilometers."
+        },
+        "electricityUnits": {
+          "type": "number",
+          "description": "Electricity units consumed in kWh."
+        },
+        "usesRenewable": {
+          "type": "boolean",
+          "description": "Whether renewably sourced electricity was used."
+        },
+        "mealType": {
+          "type": "string",
+          "description": "Meal choice classification (Vegan, Vegetarian, Non-Veg)."
+        },
+        "recycled": {
+          "type": "boolean",
+          "description": "Whether materials were recycled."
+        },
+        "composted": {
+          "type": "boolean",
+          "description": "Whether organic waste was composted."
+        },
+        "avoidedPlastic": {
+          "type": "boolean",
+          "description": "Whether single-use plastics were avoided."
+        },
+        "notes": {
+          "type": "string",
+          "description": "User custom notes or journals."
+        },
+        "co2e": {
+          "type": "number",
+          "description": "Determined CO2 greenhouse gas footprint in kilograms."
+        }
+      },
+      "required": [
+        "userId",
+        "timestamp",
+        "transportMode",
+        "transportDistance",
+        "electricityUnits",
+        "usesRenewable",
+        "mealType",
+        "recycled",
+        "composted",
+        "avoidedPlastic",
+        "co2e"
+      ]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserPreferences",
+      "description": "User-level preference record."
+    },
+    "users/{userId}/activities/{activityId}": {
+      "schema": "ActivityLog",
+      "description": "List of carbon track log snapshots."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "CarbonTrack",
+  "description": "Interactive carbon footprint tracking application synced with Firebase Auth and Cloud Firestore to log activities, visualize categories, get eco-insights, and earn achievements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
